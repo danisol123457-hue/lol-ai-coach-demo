@@ -1,0 +1,16 @@
+name: Publish verified Windows demo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the demo archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat parts/part-* > LoL-AI-Coach-Windows.zip
+          echo '916e70e588324ce19db3a89151501a29fb1d9b5fe88167248ccda1cdbe56ad40  LoL-AI-Coach-Windows.zip' | sha256sum -c -
+          gh release create v1.2-demo LoL-AI-Coach-Windows.zip --title 'LoL AI Coach · Demo para Windows' --notes-file README.md
